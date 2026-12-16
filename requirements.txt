@@ -1,8 +1,15 @@
 # Core ML / audio
-torch>=2.0.0
-torchaudio>=2.0.0
+# Python 3.10 is required. basic-pitch 0.4.0 installs tflite-runtime on Linux
+# only when Python is below 3.11. On Python 3.12+ it requires tensorflow<2.15.1,
+# which publishes no cp312 wheel, and the Space pip step exits 1.
+# torch and torchaudio are pinned as a CPU pair. An unpinned torch resolves to
+# 2.14 while torchaudio stops at 2.11, and the default PyPI torch wheel pulls
+# the CUDA 13 stack, which cpu-basic does not need.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.11.0+cpu
+torchaudio==2.11.0+cpu
 demucs>=4.0.0
-basic-pitch @ git+https://github.com/spotify/basic-pitch.git
+basic-pitch @ git+https://github.com/spotify/basic-pitch.git@fa5997af0a8210982619003269994a1be25eddf3
 
 # Optional experimental separator backends live in:
 # requirements-separation-backends.txt
@@ -19,13 +26,14 @@ basic-pitch @ git+https://github.com/spotify/basic-pitch.git
 # Install them with:
 # pip install -r requirements.txt -r requirements-context-backends.txt
 
-# Gradio UI
-gradio>=4.0.0
-pillow>=10.4.0
+# Gradio UI. The Space SDK installs this same version (see README sdk_version).
+gradio==6.8.0
+pillow>=10.4.0,<13
 
 # Audio I/O & MIDI
 soundfile>=0.12.0
-numpy>=1.24.0
+# tflite-runtime 2.14 was built against NumPy 1.x.
+numpy>=1.24.0,<2
 librosa>=0.10.0
 pyrubberband>=0.3.0
 pretty_midi>=0.2.10

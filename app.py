@@ -523,10 +523,7 @@ def build_interface() -> gr.Blocks:
     amt_model_choices = list_amt_dropdown_choices()
     default_amt_help = get_amt_model_help_text(DEFAULT_AMT_MODEL)
 
-    with gr.Blocks(
-        title="Aud2Stm2Mdi",
-        theme=gr.themes.Base(primary_hue="indigo", neutral_hue="slate"),
-    ) as demo:
+    with gr.Blocks(title="Aud2Stm2Mdi") as demo:
 
         gr.Markdown(
             "## Aud2Stm2Mdi\n"
@@ -684,6 +681,7 @@ if __name__ == "__main__":
     print("Models ready — launching server.")
 
     build_interface().launch(
+        theme=gr.themes.Base(primary_hue="indigo", neutral_hue="slate"),
         server_name="0.0.0.0",
         server_port=7860,
         share=False,
