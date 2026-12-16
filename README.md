@@ -4,8 +4,8 @@ emoji: "🎵"
 colorFrom: blue
 colorTo: green
 sdk: gradio
-sdk_version: 4.0.0
-python_version: 3.10.13
+sdk_version: 6.8.0
+python_version: "3.10"
 app_file: app.py
 pinned: false
 ---
@@ -30,6 +30,8 @@ A production-ready web application for testing different stem-separation models 
 ## Technical Requirements
 
 ### Dependencies
+Python 3.10 is required. Basic Pitch 0.4.0's Linux install uses `tflite-runtime` on Python 3.10 and `tensorflow<2.15.1` on Python 3.11+. That TensorFlow pin has no Python 3.12 wheel, so a Space whose README does not set `python_version` fails in `pip install` with exit code 1. `runtime.txt` must be `python-3.10`; a patch suffix such as `python-3.10.13` is not a runtime.txt value.
+
 ```bash
 pip install -r requirements.txt
 ```
